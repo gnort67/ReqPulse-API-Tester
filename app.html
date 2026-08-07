@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ReqPulse — API Tester</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="appmode.css" />
+  </head>
+  <body class="app-mode">
+    <div class="app theme-root app-mode" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient
+                  id="brandGrad"
+                  x1="0"
+                  y1="0"
+                  x2="24"
+                  y2="24"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#818CF8" />
+                  <stop offset="1" stop-color="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="1"
+                y="1"
+                width="22"
+                height="22"
+                rx="6.5"
+                fill="url(#brandGrad)"
+              />
+              <path
+                d="M4.5 12H8L9.8 8L12.3 16L14 12H19.5"
+                stroke="white"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">ReqPulse</span>
+        </div>
+
+        <nav class="tabs-main" id="main-nav">
+          <button class="navbtn active" data-view="request">
+            <span class="icon-slot" data-icon="send"></span>
+            <span data-i18n="nav_request">Request</span>
+          </button>
+          <button class="navbtn" data-view="saved">
+            <span class="icon-slot" data-icon="star"></span>
+            <span data-i18n="nav_saved">Saved</span>
+          </button>
+          <button class="navbtn" data-view="history">
+            <span class="icon-slot" data-icon="history"></span>
+            <span data-i18n="nav_history">History</span>
+          </button>
+          <button class="navbtn" data-view="settings">
+            <span class="icon-slot" data-icon="settings"></span>
+            <span data-i18n="nav_settings">Settings</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="views">
+        <!-- ============ REQUEST VIEW ============ -->
+        <section id="view-request" class="view active">
+          <div class="url-row">
+            <select id="method-select" class="method-select" data-method="GET">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="PATCH">PATCH</option>
+              <option value="DELETE">DELETE</option>
+              <option value="HEAD">HEAD</option>
+              <option value="OPTIONS">OPTIONS</option>
+            </select>
+            <input
+              type="text"
+              id="url-input"
+              class="url-input"
+              data-i18n-placeholder="url_placeholder"
+              spellcheck="false"
+              autocomplete="off"
+            />
+            <button id="save-btn" class="icon-btn" data-i18n-title="btn_save">
+              <span class="icon-slot" data-icon="star"></span>
+            </button>
+            <button id="send-btn" class="btn-primary">
+              <span class="pulse-dot" id="send-pulse" aria-hidden="true"></span>
+              <span class="icon-slot" data-icon="send"></span>
+              <span id="send-btn-label" data-i18n="btn_send">Send</span>
+            </button>
+          </div>
+
+          <div class="tabstrip" id="request-tabstrip">
+            <button
+              class="tabbtn active"
+              data-tab="params"
+              data-i18n="tab_params"
+            >
+              Params
+            </button>
+            <button class="tabbtn" data-tab="headers" data-i18n="tab_headers">
+              Headers
+            </button>
+            <button class="tabbtn" data-tab="body" data-i18n="tab_body">
+              Body
+            </button>
+            <button class="tabbtn" data-tab="auth" data-i18n="tab_auth">
+              Auth
+            </button>
+          </div>
+
+          <div class="tabpanels">
+            <div class="tabpanel active" data-panel="params">
+              <p
+                id="params-empty"
+                class="empty-hint"
+                data-i18n="params_empty"
+              ></p>
+              <div id="params-list" class="kv-list"></div>
+              <button id="params-add" class="btn-ghost btn-sm">
+                <span
+                  class="icon-slot"
+                  data-icon="plus"
+                  data-icon-size="14"
+                ></span>
+                <span data-i18n="add_row">Add row</span>
+              </button>
+            </div>
+
+            <div class="tabpanel" data-panel="headers">
+              <p
+                id="headers-empty"
+                class="empty-hint"
+                data-i18n="headers_empty"
+              ></p>
+              <div id="headers-list" class="kv-list"></div>
+              <button id="headers-add" class="btn-ghost btn-sm">
+                <span
+                  class="icon-slot"
+                  data-icon="plus"
+                  data-icon-size="14"
+                ></span>
+                <span data-i18n="add_row">Add row</span>
+              </button>
+            </div>
+
+            <div class="tabpanel" data-panel="body">
+              <div class="field-row">
+                <label data-i18n="body_type_label">Body type</label>
+                <select id="body-type-select">
+                  <option value="none" data-i18n="body_type_none">None</option>
+                  <option value="json" data-i18n="body_type_json">JSON</option>
+                  <option value="text" data-i18n="body_type_text">Text</option>
+                  <option value="form" data-i18n="body_type_form">
+                    x-www-form-urlencoded
+                  </option>
+                  <option value="formdata" data-i18n="body_type_formdata">
+                    Form data
+                  </option>
+                </select>
+                <button id="body-format-btn" class="btn-ghost btn-sm hidden">
+                  <span
+                    class="icon-slot"
+                    data-icon="code"
+                    data-icon-size="14"
+                  ></span>
+                  <span data-i18n="body_format">Format JSON</span>
+                </button>
+              </div>
+              <p
+                id="body-none-hint"
+                class="empty-hint"
+                data-i18n="body_none_hint"
+              ></p>
+              <textarea
+                id="body-textarea"
+                class="code-textarea hidden"
+                spellcheck="false"
+                placeholder="{ }"
+              ></textarea>
+              <div id="body-kv-list" class="kv-list hidden"></div>
+              <button id="body-kv-add" class="btn-ghost btn-sm hidden">
+                <span
+                  class="icon-slot"
+                  data-icon="plus"
+                  data-icon-size="14"
+                ></span>
+                <span data-i18n="add_row">Add row</span>
+              </button>
+            </div>
+
+            <div class="tabpanel" data-panel="auth">
+              <div class="field-row">
+                <label data-i18n="auth_type_label">Auth type</label>
+                <select id="auth-type-select">
+                  <option value="none" data-i18n="auth_type_none">None</option>
+                  <option value="bearer" data-i18n="auth_type_bearer">
+                    Bearer Token
+                  </option>
+                  <option value="basic" data-i18n="auth_type_basic">
+                    Basic Auth
+                  </option>
+                  <option value="apikey" data-i18n="auth_type_apikey">
+                    API Key
+                  </option>
+                </select>
+              </div>
+              <p
+                id="auth-none-hint"
+                class="empty-hint"
+                data-i18n="auth_none_hint"
+              ></p>
+
+              <div id="auth-bearer" class="auth-fields hidden">
+                <span class="input-icon"
+                  ><span
+                    class="icon-slot"
+                    data-icon="lock"
+                    data-icon-size="15"
+                  ></span
+                ></span>
+                <input
+                  type="text"
+                  id="auth-token"
+                  class="text-input"
+                  data-i18n-placeholder="auth_token_placeholder"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div id="auth-basic" class="auth-fields hidden column">
+                <input
+                  type="text"
+                  id="auth-username"
+                  class="text-input"
+                  data-i18n-placeholder="auth_username_placeholder"
+                  spellcheck="false"
+                />
+                <input
+                  type="password"
+                  id="auth-password"
+                  class="text-input"
+                  data-i18n-placeholder="auth_password_placeholder"
+                />
+              </div>
+
+              <div id="auth-apikey" class="auth-fields hidden column">
+                <input
+                  type="text"
+                  id="auth-apikey-key"
+                  class="text-input"
+                  data-i18n-placeholder="auth_apikey_key_placeholder"
+                  spellcheck="false"
+                />
+                <input
+                  type="text"
+                  id="auth-apikey-value"
+                  class="text-input"
+                  data-i18n-placeholder="auth_apikey_value_placeholder"
+                  spellcheck="false"
+                />
+                <div class="field-row">
+                  <label data-i18n="auth_apikey_addto">Add to</label>
+                  <select id="auth-apikey-addto">
+                    <option value="header" data-i18n="auth_apikey_header">
+                      Header
+                    </option>
+                    <option value="query" data-i18n="auth_apikey_query">
+                      Query params
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="response-section" id="response-section">
+            <div id="response-empty" class="response-empty">
+              <span
+                class="icon-slot big"
+                data-icon="inbox"
+                data-icon-size="30"
+              ></span>
+              <p class="response-empty-title" data-i18n="response_empty_title">
+                No response yet
+              </p>
+              <p class="response-empty-desc" data-i18n="response_empty_desc">
+                Send a request to see the response here.
+              </p>
+            </div>
+
+            <div id="response-loading" class="response-loading hidden">
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-i18n="response_loading">Waiting for response…</span>
+            </div>
+
+            <div id="response-content" class="response-content hidden">
+              <div class="response-summary">
+                <span id="status-pill" class="status-pill"></span>
+                <span class="meta-item"
+                  ><span
+                    class="icon-slot"
+                    data-icon="clock"
+                    data-icon-size="13"
+                  ></span
+                  ><span id="response-time">—</span></span
+                >
+                <span class="meta-item"
+                  ><span
+                    class="icon-slot"
+                    data-icon="database"
+                    data-icon-size="13"
+                  ></span
+                  ><span id="response-size">—</span></span
+                >
+                <div class="spacer"></div>
+
+                <button
+                  id="resp-copy-btn"
+                  class="icon-btn sm"
+                  data-i18n-title="btn_copy"
+                >
+                  <span
+                    class="icon-slot"
+                    data-icon="copy"
+                    data-icon-size="15"
+                  ></span>
+                </button>
+                <button
+                  id="resp-download-btn"
+                  class="icon-btn sm"
+                  data-i18n-title="btn_download"
+                >
+                  <span
+                    class="icon-slot"
+                    data-icon="download"
+                    data-icon-size="15"
+                  ></span>
+                </button>
+              </div>
+
+              <div class="tabstrip small">
+                <button
+                  class="tabbtn active"
+                  data-rtab="body"
+                  data-i18n="response_tab_body"
+                >
+                  Body
+                </button>
+                <button
+                  class="tabbtn"
+                  data-rtab="headers"
+                  data-i18n="response_tab_headers"
+                >
+                  Headers
+                </button>
+                <button
+                  class="tabbtn"
+                  data-rtab="cookies"
+                  data-i18n="response_tab_cookies"
+                >
+                  Cookies
+                </button>
+                <div class="spacer"></div>
+                <div
+                  class="segmented view-mode-segmented"
+                  id="resp-view-mode"
+                  data-value="code"
+                >
+                  <button data-value="code" data-i18n="response_view_code">
+                    Code
+                  </button>
+                  <button data-value="text" data-i18n="response_view_text">
+                    Text
+                  </button>
+                  <button data-value="tree" data-i18n="response_view_tree">
+                    Tree
+                  </button>
+                </div>
+              </div>
+
+              <div class="response-panels">
+                <div id="response-body-wrap" data-rpanel="body">
+                  <pre id="response-body" class="response-pre code"></pre>
+                  <div
+                    id="response-tree"
+                    class="response-pre code hidden"
+                  ></div>
+                </div>
+                <div
+                  id="response-headers"
+                  class="response-pre code hidden"
+                  data-rpanel="headers"
+                ></div>
+                <div
+                  id="response-cookies"
+                  class="response-pre code hidden"
+                  data-rpanel="cookies"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SAVED VIEW ============ -->
+        <section id="view-saved" class="view">
+          <div class="list-header">
+            <h2 data-i18n="saved_title">Saved requests</h2>
+          </div>
+          <div id="saved-empty" class="empty-state">
+            <span class="icon-slot" data-icon="star" data-icon-size="26"></span>
+            <p class="empty-state-title" data-i18n="saved_empty_title">
+              Nothing saved yet
+            </p>
+            <p class="empty-state-desc" data-i18n="saved_empty_desc">
+              Save a request to find it here later.
+            </p>
+          </div>
+          <div id="saved-list" class="item-list"></div>
+        </section>
+
+        <!-- ============ HISTORY VIEW ============ -->
+        <section id="view-history" class="view">
+          <div class="list-header">
+            <h2 data-i18n="history_title">History</h2>
+            <button id="clear-history-btn" class="btn-ghost btn-sm danger">
+              <span
+                class="icon-slot"
+                data-icon="trash"
+                data-icon-size="14"
+              ></span>
+              <span data-i18n="btn_clear_history">Clear history</span>
+            </button>
+          </div>
+          <div id="history-empty" class="empty-state">
+            <span
+              class="icon-slot"
+              data-icon="history"
+              data-icon-size="26"
+            ></span>
+            <p class="empty-state-title" data-i18n="history_empty_title">
+              No requests sent yet
+            </p>
+            <p class="empty-state-desc" data-i18n="history_empty_desc">
+              Your recent requests will appear here.
+            </p>
+          </div>
+          <div id="history-list" class="item-list"></div>
+        </section>
+
+        <!-- ============ SETTINGS VIEW ============ -->
+        <section id="view-settings" class="view">
+          <div class="list-header">
+            <h2 data-i18n="settings_title">Settings</h2>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-row">
+              <div class="settings-label">
+                <span
+                  class="icon-slot"
+                  data-icon="globe"
+                  data-icon-size="16"
+                ></span>
+                <span data-i18n="settings_language">Language</span>
+              </div>
+              <div class="segmented" id="lang-segmented" data-value="en">
+                <button data-value="en">EN</button>
+                <button data-value="vi">VI</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-label">
+                <span
+                  class="icon-slot"
+                  data-icon="sun"
+                  data-icon-size="16"
+                ></span>
+                <span data-i18n="settings_theme">Theme</span>
+              </div>
+              <div class="segmented" id="theme-segmented" data-value="auto">
+                <button data-value="light" data-i18n="settings_theme_light">
+                  Light
+                </button>
+                <button data-value="dark" data-i18n="settings_theme_dark">
+                  Dark
+                </button>
+                <button data-value="auto" data-i18n="settings_theme_auto">
+                  Auto
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-label">
+                <span
+                  class="icon-slot"
+                  data-icon="code"
+                  data-icon-size="16"
+                ></span>
+                <span data-i18n="settings_fontsize">Font size</span>
+              </div>
+              <div class="segmented" id="fontsize-segmented" data-value="md">
+                <button data-value="sm" data-i18n="settings_fontsize_sm">
+                  Small
+                </button>
+                <button data-value="md" data-i18n="settings_fontsize_md">
+                  Medium
+                </button>
+                <button data-value="lg" data-i18n="settings_fontsize_lg">
+                  Large
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-label">
+                <span
+                  class="icon-slot"
+                  data-icon="eye"
+                  data-icon-size="16"
+                ></span>
+                <span data-i18n="settings_glass">Glass effect</span>
+              </div>
+              <div class="segmented" id="glass-segmented" data-value="medium">
+                <button data-value="off" data-i18n="settings_glass_off">
+                  Off
+                </button>
+                <button data-value="low" data-i18n="settings_glass_low">
+                  Low
+                </button>
+                <button data-value="medium" data-i18n="settings_glass_medium">
+                  Medium
+                </button>
+                <button data-value="high" data-i18n="settings_glass_high">
+                  High
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-row column">
+              <div class="settings-label">
+                <span
+                  class="icon-slot"
+                  data-icon="clock"
+                  data-icon-size="16"
+                ></span>
+                <span data-i18n="settings_timeout">Request timeout</span>
+              </div>
+              <div class="timeout-control">
+                <input
+                  type="range"
+                  id="timeout-range"
+                  min="5"
+                  max="120"
+                  step="5"
+                  value="30"
+                />
+                <span id="timeout-value" class="timeout-value">30s</span>
+              </div>
+              <p class="settings-desc" data-i18n="settings_timeout_desc"></p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="settings-card-title" data-i18n="settings_data_title">
+              Data management
+            </h3>
+            <div class="settings-actions">
+              <button id="export-btn" class="btn-secondary">
+                <span
+                  class="icon-slot"
+                  data-icon="download"
+                  data-icon-size="15"
+                ></span>
+                <span data-i18n="btn_export">Export data</span>
+              </button>
+              <button id="import-btn" class="btn-secondary">
+                <span
+                  class="icon-slot"
+                  data-icon="upload"
+                  data-icon-size="15"
+                ></span>
+                <span data-i18n="btn_import">Import data</span>
+              </button>
+              <button id="reset-btn" class="btn-secondary danger">
+                <span
+                  class="icon-slot"
+                  data-icon="trash"
+                  data-icon-size="15"
+                ></span>
+                <span data-i18n="btn_reset_all">Reset all data</span>
+              </button>
+            </div>
+            <input
+              type="file"
+              id="import-file-input"
+              accept="application/json"
+              class="hidden"
+            />
+          </div>
+
+          <div class="settings-card about-card">
+            <h3 class="settings-card-title" data-i18n="settings_about_title">
+              About
+            </h3>
+            <p class="settings-desc" data-i18n="settings_about_desc"></p>
+            <p class="about-author">
+              <span data-i18n="settings_about_author">Created by</span>
+              <strong>gnort67</strong> ·
+              <span class="about-version">v1.0.0</span>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          ReqPulse — <span data-i18n="settings_about_author">Created by</span>
+          <strong>gnort67</strong>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Save request dialog -->
+    <div id="save-dialog" class="modal-overlay hidden">
+      <div class="modal glass-card">
+        <h3 data-i18n="save_dialog_title">Save request</h3>
+        <input
+          type="text"
+          id="save-name-input"
+          class="text-input"
+          data-i18n-placeholder="save_name_placeholder"
+          spellcheck="false"
+        />
+        <div class="modal-actions">
+          <button id="save-cancel-btn" class="btn-ghost" data-i18n="btn_cancel">
+            Cancel
+          </button>
+          <button
+            id="save-confirm-btn"
+            class="btn-primary"
+            data-i18n="btn_confirm"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm dialog (generic) -->
+    <div id="confirm-dialog" class="modal-overlay hidden">
+      <div class="modal glass-card">
+        <p id="confirm-dialog-text"></p>
+        <div class="modal-actions">
+          <button
+            id="confirm-cancel-btn"
+            class="btn-ghost"
+            data-i18n="btn_cancel"
+          >
+            Cancel
+          </button>
+          <button
+            id="confirm-ok-btn"
+            class="btn-primary danger"
+            data-i18n="btn_confirm"
+          >
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="i18n.js"></script>
+    <script src="icons.js"></script>
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

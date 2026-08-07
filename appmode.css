@@ -1,0 +1,58 @@
+/* ==========================================================================
+   ReqPulse — "app mode" overrides
+   Loaded only by app.html: turns the fixed 620x640 popup layout into a
+   full, responsive web page (sticky header, centered content, footer).
+   ========================================================================== */
+
+html, body.app-mode {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+}
+
+.app.app-mode {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  margin: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.app.app-mode .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 16px 32px;
+}
+
+.app.app-mode .brand-name { font-size: 17px; }
+
+.app.app-mode .views {
+  overflow-y: visible;
+  padding: 28px 40px 8px;
+  width: 100%;
+}
+
+.app.app-mode .response-section { min-height: 240px; }
+.app.app-mode .response-pre { max-height: 55vh; }
+
+.app.app-mode .app-footer {
+  padding: 26px 28px 40px;
+  text-align: center;
+}
+.app.app-mode .app-footer p { margin: 0; font-size: 12px; color: var(--text-3); }
+.app.app-mode .app-footer strong { color: var(--text-2); }
+
+/* Settings + lists use the full width too, just like everything else */
+.app.app-mode #view-settings,
+.app.app-mode #view-saved,
+.app.app-mode #view-history {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .app.app-mode .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .app.app-mode .views { padding: 20px 16px 8px; }
+  .app.app-mode .tabs-main { flex-wrap: wrap; }
+}

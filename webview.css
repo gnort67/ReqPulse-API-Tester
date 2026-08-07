@@ -1,0 +1,299 @@
+@import url('tokens.css');
+
+/* ==========================================================================
+   ReqPulse — web view page
+   A real, full-width web page layout (sticky header, centered content,
+   footer) — intentionally different from the fixed-size extension popup.
+   ========================================================================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-1);
+  font-size: 15px;
+  background:
+    radial-gradient(1400px 600px at 100% -10%, color-mix(in srgb, var(--brand-2) 12%, transparent), transparent 55%),
+    radial-gradient(1100px 650px at -5% 0%, color-mix(in srgb, var(--brand-1) 14%, transparent), transparent 50%),
+    linear-gradient(160deg, var(--bg-grad-a), var(--bg-grad-b));
+}
+
+.hidden { display: none !important; }
+.spacer { flex: 1 1 auto; }
+.icon-slot { display: inline-flex; align-items: center; justify-content: center; }
+.icon { display: block; }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border-1);
+  background: color-mix(in srgb, var(--surface) calc(var(--glass-alpha-mul) * 100%), transparent);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.site-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: flex; filter: drop-shadow(0 3px 8px rgba(99, 102, 241, 0.35)); flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.brand-sub { font-size: 11.5px; color: var(--text-3); font-weight: 500; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ==========================================================================
+   Segmented control (shared look with the popup)
+   ========================================================================== */
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-1);
+  gap: 2px;
+}
+.segmented button {
+  border: none;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: calc(var(--radius-pill) - 3px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.segmented button.active { color: #fff; background: linear-gradient(135deg, var(--brand-1), var(--brand-2)); }
+.segmented button:disabled, .segmented button.disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ==========================================================================
+   Main content
+   ========================================================================== */
+.site-main {
+  flex: 1 1 auto;
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 28px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.web-empty {
+  margin: 12vh auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-3);
+  max-width: 380px;
+}
+.web-empty .icon-slot { margin-bottom: 6px; }
+.web-empty h2 { margin: 0; font-size: 17px; color: var(--text-1); font-weight: 700; }
+.web-empty p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+
+.web-content { display: flex; flex-direction: column; gap: 20px; }
+
+.glass-panel {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-1);
+  background: color-mix(in srgb, var(--surface) calc(var(--glass-alpha-mul) * 100%), transparent);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-1);
+}
+
+/* ==========================================================================
+   Summary hero
+   ========================================================================== */
+.summary-hero { padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.summary-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.method-badge {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+}
+.method-badge.lg { font-size: 14px; padding: 7px 14px; }
+.method-badge.m-get     { color: var(--method-get-text);     background: color-mix(in srgb, var(--method-get) 16%, transparent); }
+.method-badge.m-post    { color: var(--method-post-text);    background: color-mix(in srgb, var(--method-post) 18%, transparent); }
+.method-badge.m-put     { color: var(--method-put-text);     background: color-mix(in srgb, var(--method-put) 18%, transparent); }
+.method-badge.m-patch   { color: var(--method-patch-text);   background: color-mix(in srgb, var(--method-patch) 18%, transparent); }
+.method-badge.m-delete  { color: var(--method-delete-text);  background: color-mix(in srgb, var(--method-delete) 18%, transparent); }
+.method-badge.m-head    { color: var(--method-head-text);    background: color-mix(in srgb, var(--method-head) 18%, transparent); }
+.method-badge.m-options { color: var(--method-options-text); background: color-mix(in srgb, var(--method-options) 18%, transparent); }
+
+.w-url {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-1);
+  word-break: break-all;
+  flex: 1 1 260px;
+}
+
+.summary-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+.status-pill.s2xx { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success-text); }
+.status-pill.s3xx { background: color-mix(in srgb, var(--info) 18%, transparent); color: var(--info-text); }
+.status-pill.s4xx { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning-text); }
+.status-pill.s5xx { background: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error-text); }
+.status-pill.serr { background: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error-text); }
+
+.meta-item { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-2); font-family: var(--font-mono); }
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  color: var(--text-1);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover { background: var(--surface-strong); }
+a.btn-secondary { text-decoration: none; }
+
+/* ==========================================================================
+   Panel card (body / headers / cookies)
+   ========================================================================== */
+.panel-card { display: flex; flex-direction: column; overflow: hidden; }
+
+.panel-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-1);
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.tabbtn {
+  padding: 7px 13px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.tabbtn:hover { color: var(--text-1); }
+.tabbtn.active { color: var(--text-1); background: var(--surface-strong); }
+
+.panel-body { padding: 18px 20px 22px; }
+
+.response-pre {
+  margin: 0;
+  max-height: 62vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  border: 1px solid var(--border-1);
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-1);
+}
+.response-pre.big { font-size: 13.5px; }
+
+.tree-root { font-size: 13px; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: 22px 28px 34px;
+  text-align: center;
+}
+.site-footer p { margin: 0; font-size: 12px; color: var(--text-3); }
+.site-footer strong { color: var(--text-2); }
+
+/* ==========================================================================
+   Toasts (same pattern as popup)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 100;
+  pointer-events: none;
+}
+.toast {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 20, 32, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.toast.error { background: rgba(127, 29, 29, 0.95); }
+.toast.success { background: rgba(6, 78, 59, 0.95); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 640px) {
+  .site-header-inner { padding: 12px 16px; }
+  .site-main { padding: 20px 14px 40px; }
+  .summary-hero { padding: 16px 16px; }
+  .panel-body { padding: 14px; }
+  .w-url { font-size: 12.5px; }
+  .header-actions { width: 100%; justify-content: flex-start; }
+}

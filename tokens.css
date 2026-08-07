@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   ReqPulse — shared design tokens
+   Used by both popup.css (extension popup) and webview.css (full-page tab)
+   Palette: Indigo #6366F1 -> Cyan #22D3EE (brand gradient, "pulse" motif)
+   Status:  Success #34D399 · Warning #FBBF24 · Error #F87171 · Info #60A5FA
+   ========================================================================== */
+
+:root {
+  --brand-1: #6366F1;
+  --brand-2: #22D3EE;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --info: #60A5FA;
+
+  --method-get: #22D3EE;
+  --method-post: #818CF8;
+  --method-put: #FBBF24;
+  --method-patch: #C084FC;
+  --method-delete: #FB7185;
+  --method-head: #94A3B8;
+  --method-options: #94A3B8;
+
+  --font-ui: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Roboto Mono', monospace;
+
+  /* Moderate corner radius — intentionally not fully rounded/pill-shaped */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-pill: 10px;
+}
+
+/* ---- Theme: dark (default) ---- */
+.theme-root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-0: #0A0E17;
+  --bg-1: #0F1420;
+  --bg-grad-a: #131A2B;
+  --bg-grad-b: #0A0E17;
+  --text-1: #F1F5F9;
+  --text-2: #9AA6B8;
+  --text-3: #64708A;
+  --border-1: rgba(255, 255, 255, 0.09);
+  --border-2: rgba(255, 255, 255, 0.14);
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.075);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --option-bg: #161C2C;
+  --shadow-1: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --scrollbar: rgba(255, 255, 255, 0.16);
+
+  --tok-key: #93C5FD;
+  --tok-string: #86EFAC;
+  --tok-number: #FCA5A5;
+  --tok-boolean: #C4B5FD;
+
+  --success-text: var(--success);
+  --warning-text: var(--warning);
+  --error-text: var(--error);
+  --info-text: var(--info);
+
+  --method-get-text: var(--method-get);
+  --method-post-text: var(--method-post);
+  --method-put-text: var(--method-put);
+  --method-patch-text: var(--method-patch);
+  --method-delete-text: var(--method-delete);
+  --method-head-text: var(--method-head);
+  --method-options-text: var(--method-options);
+}
+
+/* ---- Theme: light ----
+   Neutral, low-saturation grays (not blue-tinted) with stronger
+   borders/opacity so cards and code panels stay clearly readable. */
+.theme-root[data-theme="light"] {
+  color-scheme: light;
+  --bg-0: #F1F2F5;
+  --bg-1: #F7F7F9;
+  --bg-grad-a: #FFFFFF;
+  --bg-grad-b: #E8E9ED;
+  --text-1: #16181D;
+  --text-2: #565A63;
+  --text-3: #82868F;
+  --border-1: rgba(15, 17, 21, 0.10);
+  --border-2: rgba(15, 17, 21, 0.16);
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: rgba(255, 255, 255, 0.98);
+  --input-bg: #EEF0F3;
+  --option-bg: #FFFFFF;
+  --shadow-1: 0 8px 24px rgba(15, 17, 21, 0.09);
+  --scrollbar: rgba(15, 17, 21, 0.18);
+
+  --tok-key: #1D4ED8;
+  --tok-string: #047857;
+  --tok-number: #B91C1C;
+  --tok-boolean: #6D28D9;
+
+  --success-text: #047857;
+  --warning-text: #B45309;
+  --error-text: #B91C1C;
+  --info-text: #1D4ED8;
+
+  --method-get-text: #0E7490;
+  --method-post-text: #4338CA;
+  --method-put-text: #B45309;
+  --method-patch-text: #7E22CE;
+  --method-delete-text: #BE123C;
+  --method-head-text: #475569;
+  --method-options-text: #475569;
+}
+
+/* ---- Glass intensity ---- */
+.theme-root[data-glass="off"]     { --glass-blur: 0px;   --glass-alpha-mul: 2.4; }
+.theme-root[data-glass="low"]     { --glass-blur: 6px;   --glass-alpha-mul: 1.4; }
+.theme-root[data-glass="medium"]  { --glass-blur: 16px;  --glass-alpha-mul: 1; }
+.theme-root[data-glass="high"]    { --glass-blur: 28px;  --glass-alpha-mul: 0.75; }
+
+/* ---- Font size scale ---- */
+.theme-root[data-fontsize="sm"] { --fs-base: 12.5px; }
+.theme-root[data-fontsize="md"] { --fs-base: 13.5px; }
+.theme-root[data-fontsize="lg"] { --fs-base: 15px; }
+
+* { box-sizing: border-box; }
+
+/* Native form controls must follow the active theme explicitly, otherwise
+   Chrome renders <select> option lists with a plain white background even
+   while the surrounding UI is dark. */
+.theme-root select {
+  color-scheme: inherit;
+  background-color: var(--input-bg);
+  color: var(--text-1);
+}
+.theme-root select option {
+  background-color: var(--option-bg);
+  color: var(--text-1);
+}
+
+.theme-root ::-webkit-scrollbar { width: 8px; height: 8px; }
+.theme-root ::-webkit-scrollbar-track { background: transparent; }
+.theme-root ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 10px; }
+
+.theme-root button, .theme-root input, .theme-root select, .theme-root textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Shared response tokens (JSON syntax colors, kv rows) — used in popup and webview
+   ========================================================================== */
+.tok-key { color: var(--tok-key); }
+.tok-string { color: var(--tok-string); }
+.tok-number { color: var(--tok-number); }
+.tok-boolean, .tok-null { color: var(--tok-boolean); }
+
+.kv-line { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border-1); }
+.kv-line:last-child { border-bottom: none; }
+.kv-line .k { color: var(--text-2); font-weight: 600; flex: 0 0 auto; min-width: 120px; }
+.kv-line .v { color: var(--text-1); word-break: break-all; }
+
+/* Tree view (JSON) */
+.tree-root { font-family: var(--font-mono); font-size: 11.8px; line-height: 1.7; }
+.tree-node { position: relative; }
+.tree-line { display: flex; align-items: center; gap: 4px; }
+.tree-toggle {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0;
+}
+.tree-toggle:hover { color: var(--text-1); background: var(--surface-strong); }
+.tree-key { color: var(--tok-key); }
+.tree-bracket, .tree-close { color: var(--text-2); }
+.tree-summary { color: var(--text-3); font-size: 11px; }
+.tree-children {
+  margin-left: 15px;
+  padding-left: 9px;
+  border-left: 1px dashed var(--border-2);
+}
+.tree-node.collapsed > .tree-children { display: none; }
+.tree-node.collapsed > .tree-close { display: none; }
+.tree-node.leaf .tree-line { padding-left: 18px; }

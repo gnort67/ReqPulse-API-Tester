@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ReqPulse — Response Viewer</title>
+<link rel="icon" href="icons/icon32.png" />
+<link rel="stylesheet" href="webview.css" />
+</head>
+<body>
+<div class="page theme-root" id="page" data-theme="dark" data-glass="medium" data-fontsize="md">
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="brandGradWeb" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#818CF8"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#brandGradWeb)"/>
+            <path d="M4.5 12H8L9.8 8L12.3 16L14 12H19.5" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">ReqPulse</span>
+          <span class="brand-sub" data-i18n="webview_title">Response viewer</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="w-open-app" class="btn-secondary" href="app.html" target="_blank" rel="noopener">
+          <span class="icon-slot" data-icon="settings" data-icon-size="15"></span>
+          <span data-i18n="webview_open_app">Open app</span>
+        </a>
+        <div class="segmented" id="w-lang-segmented" data-value="en">
+          <button data-value="en">EN</button>
+          <button data-value="vi">VI</button>
+        </div>
+        <div class="segmented" id="w-theme-segmented" data-value="dark">
+          <button data-value="light" data-i18n="settings_theme_light">Light</button>
+          <button data-value="dark" data-i18n="settings_theme_dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <div id="empty-state" class="web-empty hidden">
+      <span class="icon-slot" data-icon="inbox" data-icon-size="34"></span>
+      <h2 data-i18n="webview_no_data_title">Nothing to show</h2>
+      <p data-i18n="webview_no_data_desc">Open this page from the ReqPulse popup after sending a request.</p>
+    </div>
+
+    <div id="content" class="web-content hidden">
+
+      <section class="summary-hero glass-panel">
+        <div class="summary-top">
+          <span class="method-badge lg" id="w-method">GET</span>
+          <code class="w-url" id="w-url"></code>
+        </div>
+        <div class="summary-meta">
+          <span class="status-pill" id="w-status">—</span>
+          <span class="meta-item"><span class="icon-slot" data-icon="clock" data-icon-size="14"></span><span id="w-time">—</span></span>
+          <span class="meta-item"><span class="icon-slot" data-icon="database" data-icon-size="14"></span><span id="w-size">—</span></span>
+          <span class="meta-item"><span class="icon-slot" data-icon="history" data-icon-size="14"></span><span id="w-ts">—</span></span>
+          <div class="spacer"></div>
+          <button id="w-copy" class="btn-secondary">
+            <span class="icon-slot" data-icon="copy" data-icon-size="15"></span>
+            <span data-i18n="btn_copy">Copy</span>
+          </button>
+          <button id="w-download" class="btn-secondary">
+            <span class="icon-slot" data-icon="download" data-icon-size="15"></span>
+            <span data-i18n="btn_download">Download</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-card glass-panel">
+        <div class="panel-tabs">
+          <button class="tabbtn active" data-rtab="body" data-i18n="response_tab_body">Body</button>
+          <button class="tabbtn" data-rtab="headers" data-i18n="response_tab_headers">Headers</button>
+          <button class="tabbtn" data-rtab="cookies" data-i18n="response_tab_cookies">Cookies</button>
+          <div class="spacer"></div>
+          <div class="segmented" id="w-view-mode" data-value="code">
+            <button data-value="code" data-i18n="response_view_code">Code</button>
+            <button data-value="text" data-i18n="response_view_text">Text</button>
+            <button data-value="tree" data-i18n="response_view_tree">Tree</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="w-body-wrap" data-rpanel="body">
+            <pre id="w-body" class="response-pre code big"></pre>
+            <div id="w-tree" class="response-pre code big hidden"></div>
+          </div>
+          <div id="w-headers" class="response-pre code big hidden" data-rpanel="headers"></div>
+          <div id="w-cookies" class="response-pre code big hidden" data-rpanel="cookies"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ReqPulse — <span data-i18n="settings_about_author">Created by</span> <strong>gnort67</strong></p>
+  </footer>
+
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="shared.js"></script>
+<script src="webview.js"></script>
+</body>
+</html>
